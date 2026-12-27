@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123b35">
+<title>English — Learn English with Urdu</title>
+<style>
+:root{--green:#123b35;--mint:#e7f3ee;--gold:#f2c66d;--ink:#172522;--muted:#64736e;--paper:#f7faf8;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+header{background:linear-gradient(120deg,#123b35,#236b5b);color:white;padding:28px 18px 22px}
+.wrap{max-width:1050px;margin:auto}header h1{margin:0;font-size:clamp(30px,5vw,44px)}header p{margin:8px 0 0;color:#d9eee7}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+nav button,.btn{border:0;border-radius:12px;padding:11px 15px;background:var(--gold);color:#18352e;font-weight:700;cursor:pointer}
+nav button{background:#ffffff20;color:white;border:1px solid #ffffff55}nav button.active{background:var(--gold);color:#18352e;border-color:var(--gold)}
+main{max-width:1050px;margin:24px auto;padding:0 16px 50px}
+.panel{display:none}.panel.active{display:block}
+.card{background:white;border:1px solid #e2ebe6;border-radius:18px;padding:20px;margin:0 0 16px;box-shadow:0 5px 18px #153c3010}
+h2{margin:0 0 8px;color:var(--green)}.sub{color:var(--muted);margin:0 0 18px;line-height:1.5}
+label{display:block;font-weight:700;margin:12px 0 7px}
+input,textarea,select{width:100%;padding:13px;border:1px solid #cbd9d2;border-radius:11px;font-size:16px;background:#fff;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.result{background:var(--mint);padding:15px;border-radius:12px;margin-top:14px;line-height:1.7;min-height:55px}
+.big{font-size:22px;font-weight:700}.urdu{font-family:Arial,sans-serif;direction:rtl;text-align:right;font-size:21px}
+button:focus,input:focus,textarea:focus,select:focus{outline:3px solid #e7c36c88;outline-offset:2px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.secondary{background:#e7f0eb;color:var(--green)}
+.option{display:block;width:100%;text-align:left;padding:13px;border:1px solid #d5e2db;border-radius:11px;background:#fff;margin:8px 0;cursor:pointer;font-size:16px}
+.option:hover{background:var(--mint)}.feedback{font-weight:700;margin-top:12px}
+.phrase{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #edf1ee;padding:12px 0}
+.phrase:last-child{border:0}.phrase small{display:block;color:var(--muted);margin-top:4px}
+footer{text-align:center;color:var(--muted);padding:24px;font-size:13px}
+@media(max-width:650px){.row{grid-template-columns:1fr}nav button{flex:1 1 42%}.card{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>English</h1>
+  <p>Learn English step by step — Urdu to English, English to Urdu, listening and speaking practice.</p>
+  <nav>
+    <button class="active" data-tab="translate">Translator</button>
+    <button data-tab="quiz">Quiz</button>
+    <button data-tab="listen">Listening</button>
+    <button data-tab="speak">Conversation</button>
+    <button data-tab="phrases">Daily phrases</button>
+  </nav>
+</div></header>
+<main>
+<section id="translate" class="panel active">
+ <div class="card">
+  <h2>Translation practice</h2><p class="sub">Search the built-in beginner phrase list in either direction. This starter version works offline; it is not a full online translator.</p>
+  <div class="row">
+   <div><label for="direction">Translation direction</label><select id="direction"><option value="ue">Urdu → English</option><option value="eu">English → Urdu</option></select></div>
+   <div><label for="search">Write a word or sentence</label><input id="search" placeholder="Example: آپ کیسے ہیں؟ / How are you?"></div>
+  </div>
+  <div class="actions"><button class="btn" id="translateBtn">Translate</button><button class="btn secondary" id="clearBtn">Clear</button></div>
+  <div class="result" id="translation" aria-live="polite">Your translation will appear here.</div>
+ </div>
+ <div class="card"><h2>Important note</h2><p class="sub">For translations not found in this starter dictionary, use the free Google Translate website. Your text will open there in a new tab.</p><button class="btn secondary" id="googleBtn">Open Google Translate</button></div>
+</section>
+<section id="quiz" class="panel">
+ <div class="card"><h2>English vocabulary quiz</h2><p class="sub">Choose the correct English meaning. Your score is shown at the end.</p>
+ <div id="quizArea"></div><div class="actions"><button class="btn" id="nextQ">Next question</button><button class="btn secondary" id="restartQuiz">Restart quiz</button></div>
+ <div class="feedback" id="quizFeedback" aria-live="polite"></div><p id="score" class="sub"></p></div>
+</section>
+<section id="listen" class="panel">
+ <div class="card"><h2>Listening practice</h2><p class="sub">Listen to a sentence, then repeat it aloud. Your device/browser must support English speech.</p>
+ <label for="listenText">Choose or write an English sentence</label><textarea id="listenText">Good morning. How are you today?</textarea>
+ <div class="actions"><button class="btn" id="playSpeech">▶ Listen</button><button class="btn secondary" id="stopSpeech">Stop</button></div>
+ <p class="sub" id="listenStatus" aria-live="polite"></p></div>
+</section>
+<section id="speak" class="panel">
+ <div class="card"><h2>Conversation practice</h2><p class="sub">Read the question, answer in English, and use the microphone if your browser supports speech recognition. You can also type your answer.</p>
+ <div class="result"><b>Practice question:</b><div class="big" id="conversationPrompt">What is your name?</div><div class="urdu" id="promptUrdu">آپ کا نام کیا ہے؟</div></div>
+ <label for="answer">Your answer</label><textarea id="answer" placeholder="Type your answer in English..."></textarea>
+ <div class="actions"><button class="btn" id="micBtn">🎙 Speak answer</button><button class="btn secondary" id="newPrompt">New question</button></div>
+ <p class="sub" id="micStatus" aria-live="polite"></p>
+ </div>
+</section>
+<section id="phrases" class="panel">
+ <div class="card"><h2>Daily-use English phrases</h2><p class="sub">Listen to each English phrase and learn its Urdu meaning.</p><div id="phraseList"></div></div>
+</section>
+</main>
+<footer>English Learning • Free beginner practice website<br><strong>Created by Anees Haroon Rahimoon</strong></footer>
+<script>
+const pairs=[
+["السلام علیکم","Peace be upon you."],["آپ کیسے ہیں؟","How are you?"],["میں ٹھیک ہوں۔","I am fine."],["آپ کا نام کیا ہے؟","What is your name?"],["میرا نام علی ہے۔","My name is Ali."],["آپ کہاں رہتے ہیں؟","Where do you live?"],["میں پاکستان میں رہتا ہوں۔","I live in Pakistan."],["آپ کا شکریہ۔","Thank you."],["براہِ کرم","Please."],["معاف کیجیے۔","Excuse me."],["مجھے سمجھ نہیں آئی۔","I did not understand."],["دوبارہ کہیے۔","Please say it again."],["آپ سے مل کر خوشی ہوئی۔","Nice to meet you."],["مجھے انگریزی سیکھنی ہے۔","I want to learn English."],["آپ کیا کر رہے ہیں؟","What are you doing?"],["میں پڑھ رہا ہوں۔","I am studying."],["مجھے پانی چاہیے۔","I need water."],["یہ کتنے کا ہے؟","How much is this?"],["خدا حافظ","Goodbye."],["کل ملاقات ہوگی۔","See you tomorrow."],["آج موسم اچھا ہے۔","The weather is nice today."],["کیا آپ میری مدد کر سکتے ہیں؟","Can you help me?"]];
+const $=id=>document.getElementById(id);
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button,.panel").forEach(x=>x.classList.remove("active"));b.classList.add("active");$(b.dataset.tab).classList.add("active")}));
+function translate(){let q=$("search").value.trim().toLocaleLowerCase();if(!q){$("translation").textContent="Please enter a word or sentence.";return}let dir=$("direction").value;let found=pairs.find(p=>(dir==="ue"?p[0]:p[1]).toLocaleLowerCase()===q)||pairs.find(p=>(dir==="ue"?p[0]:p[1]).toLocaleLowerCase().includes(q));$("translation").innerHTML=found?(dir==="ue"?'<div class="urdu">'+found[0]+'</div><div class="big">'+found[1]+'</div>':'<div class="big">'+found[1]+'</div><div class="urdu">'+found[0]+'</div>'):"Not in the starter dictionary. Try a daily phrase or open Google Translate."; }
+$("translateBtn").onclick=translate;$("search").addEventListener("keydown",e=>{if(e.key==="Enter")translate()});$("clearBtn").onclick=()=>{$("search").value="";$("translation").textContent="Your translation will appear here."};$("googleBtn").onclick=()=>window.open("https://translate.google.com/?sl=auto&tl=en","_blank","noopener");
+let quizItems=[["کتاب","Book",["Book","Window","Chair","Garden"]],["پانی","Water",["Milk","Water","Bread","Tea"]],["خوشی","Happiness",["Anger","Sleep","Happiness","Noise"]],["مدرسہ / اسکول","School",["Market","School","Hospital","Station"]],["دوست","Friend",["Teacher","Friend","Brother","Doctor"]],["کھانا","Food",["Food","Road","Light","Time"]],["خوبصورت","Beautiful",["Difficult","Beautiful","Expensive","Early"]],["جلدی"," जल्दी / Early",["Slowly","Never","Early","Quietly"]]];
+let qi=0,points=0,answered=false;function showQ(){let item=quizItems[qi];$("quizArea").innerHTML='<div class="urdu big">'+item[0]+'</div>'+item[2].map((o,i)=>'<button class="option" data-i="'+i+'">'+o+'</button>').join("");$("quizFeedback").textContent="";$("score").textContent="Question "+(qi+1)+" of "+quizItems.length+" • Score: "+points;answered=false;document.querySelectorAll(".option").forEach(b=>b.onclick=()=>{if(answered)return;answered=true;let ok=b.textContent===item[1];if(ok)points++;$("quizFeedback").textContent=ok?"Well done! Correct answer.":"Correct answer: "+item[1];$("score").textContent="Question "+(qi+1)+" of "+quizItems.length+" • Score: "+points;});}
+$("nextQ").onclick=()=>{if(!answered){$("quizFeedback").textContent="Choose an answer first.";return}if(qi<quizItems.length-1){qi++;showQ()}else{$("quizArea").innerHTML="<h3>Quiz completed!</h3><p>Your score: "+points+" / "+quizItems.length+"</p>";$("quizFeedback").textContent="Press Restart quiz to practise again."}};$("restartQuiz").onclick=()=>{qi=0;points=0;showQ()};showQ();
+$("playSpeech").onclick=()=>{if(!("speechSynthesis"in window)){$("listenStatus").textContent="Speech playback is not supported in this browser.";return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance($("listenText").value);u.lang="en-GB";u.rate=.85;speechSynthesis.speak(u);$("listenStatus").textContent="Playing English pronunciation…"};$("stopSpeech").onclick=()=>{if("speechSynthesis"in window)speechSynthesis.cancel();$("listenStatus").textContent="Stopped."};
+const prompts=[["What is your name?","آپ کا نام کیا ہے؟"],["Where do you live?","آپ کہاں رہتے ہیں؟"],["What do you study?","آپ کیا پڑھتے ہیں؟"],["What is your favourite subject?","آپ کا پسندیدہ مضمون کون سا ہے؟"],["How was your day?","آپ کا دن کیسا گزرا؟"],["What do you do in your free time?","آپ فارغ وقت میں کیا کرتے ہیں؟"],["Why are you learning English?","آپ انگریزی کیوں سیکھ رہے ہیں؟"]];
+let pi=0;function newPrompt(){pi=(pi+1)%prompts.length;$("conversationPrompt").textContent=prompts[pi][0];$("promptUrdu").textContent=prompts[pi][1];$("answer").value="";$("micStatus").textContent=""}$("newPrompt").onclick=newPrompt;
+$("micBtn").onclick=()=>{let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$("micStatus").textContent="Microphone speech recognition is not supported here. Type your answer instead.";return}let r=new SR();r.lang="en-GB";r.onresult=e=>{$("answer").value=e.results[0][0].transcript;$("micStatus").textContent="Speech captured. Read your sentence and practise again."};r.onerror=()=>{$("micStatus").textContent="Microphone permission or recognition error. You can type your answer."};r.start();$("micStatus").textContent="Listening… Please speak clearly."};
+$("phraseList").innerHTML=pairs.slice(0,14).map(p=>'<div class="phrase"><div><b>'+p[1]+'</b><small class="urdu">'+p[0]+'</small></div><button class="btn secondary" data-say="'+p[1].replace(/"/g,"&quot;")+'">▶</button></div>').join("");document.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>{if("speechSynthesis"in window){let u=new SpeechSynthesisUtterance(b.dataset.say);u.lang="en-GB";speechSynthesis.speak(u)}});
+</script>
+</body></html>
